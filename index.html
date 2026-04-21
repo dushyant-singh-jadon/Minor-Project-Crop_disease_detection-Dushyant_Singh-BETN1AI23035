@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Plant Disease Detector</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
+  </head>
+  <body>
+    <main class="page">
+      <section class="panel hero">
+        <p class="eyebrow">Plant Disease Detector</p>
+        <h1>Upload a leaf image</h1>
+        <p class="lead">
+          Choose one clear leaf photo and the model will predict the disease.
+        </p>
+
+        <form id="predictForm" class="predict-form">
+          <label class="field">
+            <span>Leaf Image</span>
+            <input type="file" id="image" name="image" accept=".jpg,.jpeg,.png,.webp,image/*" required>
+          </label>
+          <button id="submitButton" class="button" type="submit">Predict Disease</button>
+        </form>
+
+        <p class="helper">Accepted formats: JPG, JPEG, PNG, WEBP. Max size: 10 MB.</p>
+
+        {% if model_info.issues %}
+          <div class="warning-box">
+            <ul class="issue-list">
+              {% for issue in model_info.issues %}
+                <li>{{ issue }}</li>
+              {% endfor %}
+            </ul>
+          </div>
+        {% endif %}
+
+        <div id="statusBox" class="status" hidden></div>
+      </section>
+
+      <section id="resultsSection" class="panel results" hidden>
+        <div class="result-header">
+          <div>
+            <p class="result-label">Prediction</p>
+            <h2 id="primaryLabel">No prediction yet</h2>
+            <p id="filenameText" class="muted">-</p>
+          </div>
+          <div class="confidence-badge">
+            <span>Confidence</span>
+            <strong id="confidenceValue">-</strong>
+          </div>
+        </div>
+
+        <div class="results-grid">
+          <div class="image-card">
+            <div class="image-frame">
+              <img id="imagePreview" alt="Uploaded plant leaf preview" hidden>
+            </div>
+          </div>
+
+          <div class="summary-card">
+            <div class="summary-row">
+              <span>Plant</span>
+              <strong id="cropValue">-</strong>
+            </div>
+            <div class="summary-row">
+              <span>Disease</span>
+              <strong id="conditionValue">-</strong>
+            </div>
+            <div class="rankings">
+              <h3>Top Matches</h3>
+              <ol id="topPredictions" class="ranking-list"></ol>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <script src="{{ url_for('static', filename='app.js') }}"></script>
+  </body>
+</html>
