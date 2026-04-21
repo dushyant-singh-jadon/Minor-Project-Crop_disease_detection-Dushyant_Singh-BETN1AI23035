@@ -1,0 +1,1 @@
+# Minor-Project-Crop_disease_detection-Dushyant_Singh-BETN1AI23035
